@@ -21,11 +21,6 @@ const themes = [
     name: 'Minimal',
     icon: Sparkles,
   },
-  {
-    id: 'glass' as WidgetTheme,
-    name: 'Glass',
-    icon: Zap,
-  }
 ];
 
 export function ThemeSelector({ selectedTheme, onThemeChange }: ThemeSelectorProps) {

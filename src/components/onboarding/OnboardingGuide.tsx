@@ -161,25 +161,6 @@ const themes = [
         </div>
       )
     },
-    { 
-      name: 'Glass', 
-      desc: 'Elegant and translucent', 
-      color: 'from-blue-400 via-indigo-500 to-purple-600',
-      preview: (
-        <div className="relative w-full h-20 rounded-lg overflow-hidden bg-gradient-to-br from-blue-50 to-indigo-100">
-          <div className="absolute inset-1 bg-white/30 backdrop-blur-sm rounded border border-white/60 shadow-lg">
-            <div className="absolute top-1.5 left-1.5 w-2.5 h-2 bg-gradient-to-br from-blue-400/80 to-indigo-400/80 rounded backdrop-blur-sm"></div>
-            <div className="absolute top-1.5 right-1.5 text-xs font-medium text-blue-700/90">18.2k</div>
-            <div className="absolute bottom-1 left-1.5 right-1.5 space-y-0.5">
-              <div className="w-full h-0.5 bg-gradient-to-r from-blue-400/60 to-indigo-400/60 rounded-full backdrop-blur-sm"></div>
-              <div className="w-4/5 h-0.5 bg-gradient-to-r from-indigo-400/60 to-purple-400/60 rounded-full backdrop-blur-sm"></div>
-            </div>
-            <div className="absolute top-1 right-1 w-1.5 h-1.5 bg-gradient-to-br from-blue-300/70 to-indigo-300/70 rounded-full backdrop-blur-sm"></div>
-          </div>
-          <div className="absolute inset-0 bg-gradient-to-tr from-blue-500/10 via-transparent to-purple-500/10"></div>
-        </div>
-      )
-    }
   ];
 
 export default function OnboardingGuide({ isVisible, onComplete, onStartCreating }: OnboardingGuideProps) {

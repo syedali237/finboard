@@ -2,7 +2,6 @@
 import React from 'react';
 import { Activity } from 'lucide-react';
 import { WidgetWrapperMinimal } from '../Theme/WidgetWrapperMinimal';
-import { WidgetWrapperGlass } from '../Theme/WidgetWrapperGlass';
 import {  WidgetWrapper } from '../Theme/WidgetWrapper';
 import { getFieldValue, formatValue } from '@/lib/dataUtils';
 import { Widget } from '@/store/widgetStore';
@@ -70,12 +69,6 @@ export function CardWidget({ widget }: CardWidgetProps) {
         <WidgetWrapperMinimal widget={widget}>
           {renderContent()}
         </WidgetWrapperMinimal>
-      );
-    case 'glass':
-      return (
-        <WidgetWrapperGlass widget={widget}>
-          {renderContent()}
-        </WidgetWrapperGlass>
       );
     default:
       return (

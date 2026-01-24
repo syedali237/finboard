@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { DragDropContext, Droppable, Draggable, DropResult } from '@hello-pangea/dnd';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -15,17 +15,6 @@ import Image from 'next/image';
 
 export function Dashboard() {
   const { widgets, isAddModalOpen, setAddModalOpen, reorderWidgets, refreshWidget } = useWidgetStore();
-  const [showOnboarding, setShowOnboarding] = useState(false);
-
-  // Check if user is new (no widgets and first visit)
-  // useEffect(() => {
-  //   // const hasSeenOnboarding = localStorage.getItem('finboard-onboarding-seen');
-  //   const hasWidgets = widgets.length > 0;
-    
-  //   if (!hasWidgets) {
-  //     setShowOnboarding(true);
-  //   }
-  // }, [widgets.length]);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -43,11 +32,6 @@ export function Dashboard() {
     if (!result.destination) return;
     reorderWidgets(result.source.index, result.destination.index);
   };
-
-  // const handleOnboardingComplete = () => {
-  //   localStorage.setItem('finboard-onboarding-seen', 'true');
-  //   setShowOnboarding(false);
-  // };
 
   const handleStartCreating = () => {
     setAddModalOpen(true);
@@ -70,12 +54,6 @@ export function Dashboard() {
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
-      {/* Onboarding Guide */}
-      {/* <OnboardingGuide 
-        isVisible={showOnboarding}
-        onComplete={handleOnboardingComplete}
-        onStartCreating={handleStartCreating}
-      /> */}
 
       {/* Header */}
       <div className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 sticky top-0 z-10">
@@ -121,31 +99,6 @@ export function Dashboard() {
               
               {/* Mode Toggle */}
               <ModeToggle/>
-
-              {/* Onboarding Guide Button */}
-              {/* <Button
-                onClick={() => setShowOnboarding(true)}
-                size="sm"
-                className={`relative px-3 sm:px-4 text-sm font-semibold border-2 ${
-                  !showOnboarding
-                    ? 'border-amber-400 ring-2 ring-amber-300 bg-yellow-50 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-200 animate-pulse'
-                    : 'border-transparent bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-yellow-50 dark:hover:bg-yellow-900/30'
-                } transition`}
-                style={{ zIndex: 20 }}
-                title="Show Onboarding Guide"
-                tabIndex={0}
-                autoFocus={showOnboarding}
-              >
-                <Eye className="w-4 h-4 mr-1 text-amber-500" />
-                <span className="hidden sm:inline">Guide</span>
-                <span className="sm:hidden">Guide</span>
-                {!showOnboarding && (
-                  <span className="absolute -top-3 -right-2 bg-amber-400 text-white text-xs rounded-full px-1.5 py-0.5 shadow">
-                    New
-                  </span>
-                )}
-              </Button> */}
-              
               {/* Add Widget Button */}
               <Button
                 onClick={() => setAddModalOpen(true)}

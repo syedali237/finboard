@@ -9,7 +9,6 @@ import {
   SortAsc, SortDesc, Database, AlertTriangle, ChevronsLeft, ChevronsRight 
 } from 'lucide-react';
 import { WidgetWrapperMinimal } from '../Theme/WidgetWrapperMinimal';
-import { WidgetWrapperGlass } from '../Theme/WidgetWrapperGlass';
 import {  WidgetWrapper } from '../Theme/WidgetWrapper';
 import { normalizeToRows, getFieldValue, formatValue } from '@/lib/dataUtils';
 import { Widget } from '@/store/widgetStore';
@@ -378,14 +377,6 @@ export function TableWidget({ widget }: { widget: Widget }) {
           <WidgetWrapperMinimal widget={widget}>
             {renderContent()}
           </WidgetWrapperMinimal>
-        </div>
-      );
-    case 'glass':
-      return (
-        <div className="col-span-full">
-          <WidgetWrapperGlass widget={widget}>
-            {renderContent()}
-          </WidgetWrapperGlass>
         </div>
       );
     default:

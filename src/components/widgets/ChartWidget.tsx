@@ -2,7 +2,6 @@
 
 import React, { useMemo } from 'react';
 import { WidgetWrapperMinimal } from '../Theme/WidgetWrapperMinimal';
-import { WidgetWrapperGlass } from '../Theme/WidgetWrapperGlass';
 import {  WidgetWrapper } from '../Theme/WidgetWrapper';
 import { Activity } from 'lucide-react';
 import { Widget } from '@/store/widgetStore';
@@ -166,18 +165,6 @@ export function ChartWidget({ widget }: { widget: Widget }) {
         >
           {renderContent()}
         </WidgetWrapperMinimal>
-      );
-    case 'glass':
-      return (
-        <WidgetWrapperGlass 
-          widget={widget}
-          showTrend={chartData.length > 1}
-          trendValue={changePercent}
-          primaryValue={currentValue.toLocaleString()}
-          primaryLabel="Current Value"
-        >
-          {renderContent()}
-        </WidgetWrapperGlass>
       );
     default:
       return (

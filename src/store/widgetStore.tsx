@@ -2,7 +2,7 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { apiClient } from '@/lib/apiClient';
 
-export type WidgetTheme = 'default' | 'minimal' | 'glass';
+export type WidgetTheme = 'default' | 'minimal';
 
 export interface Widget {
   id: string;
