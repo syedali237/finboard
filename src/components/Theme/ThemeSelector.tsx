@@ -3,7 +3,7 @@
 import React from 'react';
 import { Card } from '@/components/ui/card';
 import { WidgetTheme } from '@/store/widgetStore';
-import { Palette, Sparkles, Zap } from 'lucide-react';
+import { Palette, Sparkles} from 'lucide-react';
 
 interface ThemeSelectorProps {
   selectedTheme: WidgetTheme;

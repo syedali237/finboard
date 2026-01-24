@@ -2,7 +2,7 @@ import './globals.css';
 import { Inter } from 'next/font/google';
 import { ThemeProvider } from '@/components/theme-provider';
 
-// const inter = Inter({ subsets: ['latin'] });
+const inter = Inter({ subsets: ['latin'] });
 
 // Enhanced SEO metadata
 export const metadata = {
@@ -90,7 +90,7 @@ export default function RootLayout({
         <meta name="apple-mobile-web-app-title" content="FinBoard" />
         <meta name="mobile-web-app-capable" content="yes" />
       </head>
-      <body>
+      <body className={inter.className}>
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
