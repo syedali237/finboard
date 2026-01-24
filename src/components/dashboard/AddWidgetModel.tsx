@@ -12,22 +12,7 @@ import { ThemeTab } from './tabs/ThemeTab';
 import { FieldsTab } from './tabs/FieldsTab';
 import { extractFields } from '@/lib/dataUtils';
 import { cardSamples, tableSamples, chartSamples } from '@/lib/dummy';
-
-interface ApiTestResult {
-  success: boolean;
-  message: string;
-  fields: Array<{
-    path: string;
-    type: string;
-    value: unknown;
-  }>;
-  rawData?: unknown;
-}
-
-interface AddWidgetModalProps {
-  isOpen: boolean;
-  onClose: () => void;
-}
+import { ApiTestResult, AddWidgetModalProps } from '@/types/api';
 
 export function AddWidgetModal({ isOpen, onClose }: AddWidgetModalProps) {
   const addWidget = useWidgetStore((state) => state.addWidget);

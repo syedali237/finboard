@@ -13,3 +13,19 @@ export interface FieldInfo {
   value: unknown;
   selected?: boolean;
 }
+
+export interface ApiTestResult {
+  success: boolean;
+  message: string;
+  fields: Array<{
+    path: string;
+    type: string;
+    value: unknown;
+  }>;
+  rawData?: unknown;
+}
+
+export interface AddWidgetModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+}
